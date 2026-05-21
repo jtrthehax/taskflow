@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy the whole package, not individual files
+COPY taskflow/ /app/taskflow/
+COPY requirements_executor.txt /app/requirements_executor.txt
+
+RUN pip install --no-cache-dir -r /app/requirements_executor.txt
+
+RUN mkdir -p /data/workspace /data/outputs
+
+COPY docker-entrypoint-executor.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+ENTRYPOINT ["bash", "/app/entrypoint.sh"]

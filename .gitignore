@@ -1,0 +1,42 @@
+# Secrets & credentials
+config.local.yaml
+credentials.json
+token.json
+.env
+*.key
+docker-compose.override.yml
+
+#docs that only I want to reference
+docs/notes/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# TaskFlow runtime directories (keep folders, ignore contents)
+outputs/*
+workspace/*
+inbox/*
+!outputs/.gitkeep
+!workspace/.gitkeep
+!inbox/.gitkeep
+!inbox/done/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

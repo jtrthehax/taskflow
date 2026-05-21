@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  taskflow-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: taskflow-agent
+    image: taskflow-agent
+    volumes:
+      - ${TASKFLOW_DATA:-./data}:/data
+    environment:
+      - TASKFLOW_PROVIDER=${TASKFLOW_PROVIDER:-openai}
+      - TASKFLOW_MODEL=${TASKFLOW_MODEL:-gpt-4o}
+      - TASKFLOW_API_KEY=${TASKFLOW_API_KEY}
+      - TASKFLOW_MODE=${TASKFLOW_MODE:-both}
+    ports:
+      - "${HOST_PORT:-7749}:7749"
+    depends_on:
+      - taskflow-executor
+
+    taskflow-executor:
+      build:
+        context: .
+        dockerfile: Dockerfile.executor
+      container_name: taskflow-executor
+      volumes:
+        - ${TASKFLOW_DATA:-./data}:/data
+      environment:
+        - TASKFLOW_MODE=executor

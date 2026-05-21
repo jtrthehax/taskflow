@@ -1,0 +1,9 @@
+outputs/
+workspace/
+__pycache__/
+*.pyc
+.git/
+*.egg-info/
+config.local.yaml
+credentials.json
+token.json
